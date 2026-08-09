@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model WorkRequest {
+  id             Int      @id @default(autoincrement())
+  originalText   String
+  structuredData String
+  status         String
+  createdAt      DateTime @default(now())
+
+  actions        ActionItem[]
+}
+
+model ActionItem {
+  id          Int      @id @default(autoincrement())
+  requestId   Int
+
+  action      String
+  route       String
+  status      String
+  output      String?
+
+  request     WorkRequest @relation(fields: [requestId], references: [id])
+}
+
+model ActivityLog {
+  id         Int      @id @default(autoincrement())
+  requestId  Int
+
+  message    String
+
+  createdAt  DateTime @default(now())
+}
+
+model ToolOutput {
+  id         Int      @id @default(autoincrement())
+  requestId  Int
+  toolName   String
+  output     String
+  createdAt  DateTime @default(now())
+}

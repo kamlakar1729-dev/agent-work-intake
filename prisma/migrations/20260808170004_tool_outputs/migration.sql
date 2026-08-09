@@ -1,0 +1,8 @@
+-- CreateTable
+CREATE TABLE "ToolOutput" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "requestId" INTEGER NOT NULL,
+    "toolName" TEXT NOT NULL,
+    "output" TEXT NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
